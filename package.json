@@ -21,7 +21,7 @@
 		"@types/node": "^24.10.1",
 		"oxfmt": "^0.76.0",
 		"oxlint": "^1.91.0",
-		"oxlint-tsgolint": "^7.0.2005",
+		"oxlint-tsgolint": "^7.0.2009",
 		"typescript": "^7.0.2"
 	},
 	"devEngines": {
