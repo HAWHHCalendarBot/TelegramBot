@@ -9,8 +9,8 @@ import * as telegramBroadcast from "./telegram-broadcast.ts";
 import type { MyContext, OtherSendMessage, Userconfig } from "./types.ts";
 
 type ChatConfigFileContent = {
-	chat: User;
-	config: Userconfig;
+	readonly chat: Readonly<User>;
+	readonly config: Userconfig;
 };
 
 export type ContextProperty = {
@@ -107,7 +107,7 @@ export class Chatconfig {
 		return this.configFromWholeConfig(content);
 	}
 
-	async saveConfig(from: User, config: Userconfig): Promise<void> {
+	async saveConfig(from: Readonly<User>, config: Userconfig): Promise<void> {
 		const json: ChatConfigFileContent = { chat: from, config };
 
 		await writeFile(this.filenameFromId(from.id), stringify(json, { space: 2 }) + "\n", "utf8");

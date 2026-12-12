@@ -36,7 +36,7 @@ function generateMapping(): Readonly<Record<EventId, string>> {
 	return namesOfEvents;
 }
 
-function getSubdirectory(path: string[]): EventDirectory | undefined {
+function getSubdirectory(path: readonly string[]): EventDirectory | undefined {
 	let resolvedDirectory = directory;
 
 	for (const part of path) {
@@ -58,7 +58,7 @@ export function directoryHasContent(directory: EventDirectory): boolean {
 	return events > 0 || subDirectories > 0;
 }
 
-export function directoryExists(path: string[]): boolean {
+export function directoryExists(path: readonly string[]): boolean {
 	if (path.length === 0) {
 		// Toplevel always exists
 		return true;
@@ -80,7 +80,10 @@ export function exists(id: EventId): boolean {
 	return id in namesOfEvents;
 }
 
-export function find(path: string[], pattern: string | RegExp | undefined): EventDirectory {
+export function find(
+	path: readonly string[],
+	pattern: string | Readonly<RegExp> | undefined,
+): EventDirectory {
 	// oxlint-disable-next-line typescript/strict-boolean-expressions
 	if (!pattern) {
 		return getSubdirectory(path) ?? {};

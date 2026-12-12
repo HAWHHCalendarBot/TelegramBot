@@ -13,7 +13,7 @@ import { getUrl } from "../../lib/calendar-helper.ts";
 import { backMainButtons } from "../../lib/inline-menu.ts";
 import type { MyContext } from "../../lib/types.ts";
 
-function nameOfUser({ first_name, last_name, username }: User): string {
+function nameOfUser({ first_name, last_name, username }: Readonly<User>): string {
 	let name = first_name;
 	if (last_name) {
 		name += " " + last_name;

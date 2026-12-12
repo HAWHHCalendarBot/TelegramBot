@@ -3,7 +3,7 @@ import { html as format } from "telegram-format";
 import { getEventName } from "./all-events.ts";
 import type { Change, EventId, NaiveDateTime } from "./types.ts";
 
-export function generateChangeDescription(change: Change): string {
+export function generateChangeDescription(change: Readonly<Change>): string {
 	let text = "";
 	if (change.remove) {
 		text += "🚫 Entfällt\n";
@@ -31,7 +31,7 @@ export function generateChangeDescription(change: Change): string {
 export function generateChangeText(
 	eventId: EventId,
 	date: NaiveDateTime | undefined,
-	change: Change,
+	change: Readonly<Change>,
 ): string {
 	let text = generateChangeTextHeader(eventId, date);
 

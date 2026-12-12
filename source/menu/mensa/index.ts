@@ -82,7 +82,7 @@ function parseDateString(actionCode: string): Readonly<Date> {
 	return date;
 }
 
-function generateDateString(date: Date): string {
+function generateDateString(date: Readonly<Date>): string {
 	const { year, month, day } = getYearMonthDay(date);
 	return `${year}-${month}-${day}`;
 }

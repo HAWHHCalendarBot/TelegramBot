@@ -25,7 +25,7 @@
 		"typescript/no-import-type-side-effects": "error",
 		"typescript/no-unsafe-type-assertion": "allow",
 		"typescript/prefer-nullish-coalescing": ["error", { "ignorePrimitives": { "string": true } }],
-		"typescript/prefer-readonly-parameter-types": "allow",
+		"typescript/prefer-readonly-parameter-types": ["allow", { "ignoreInferredTypes": true }],
 		"typescript/strict-boolean-expressions": [
 			"error",
 			{

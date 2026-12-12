@@ -16,8 +16,8 @@ export const bot = new Composer<MyContext>();
 function generateInlineQueryResultFromChange(
 	eventId: EventId,
 	date: NaiveDateTime,
-	change: Change,
-	from: User,
+	change: Readonly<Change>,
+	from: Readonly<User>,
 ): InlineQueryResultArticle {
 	const id = `${eventId}#${date}#${from.id}`;
 	return {
