@@ -1,5 +1,4 @@
 {
-	"name": "hawhh-calendarbot-telegrambot",
 	"private": true,
 	"license": "AGPL-3.0-or-later",
 	"type": "module",
@@ -18,7 +17,7 @@
 		"telegram-format": "^3.1.0"
 	},
 	"devDependencies": {
-		"@types/node": "^24.10.1",
+		"@types/node": "^26.6.12",
 		"oxfmt": "^0.82.0",
 		"oxlint": "^1.97.0",
 		"oxlint-tsgolint": "^7.0.2009",
@@ -30,6 +29,6 @@
 		}
 	},
 	"engines": {
-		"node": ">=24"
+		"node": ">=26"
 	}
 }
