@@ -93,6 +93,18 @@ bot.callbackQuery(/^\//u, async (ctx) => {
 	await startMessage(ctx);
 });
 
+await baseBot.api.setMySettings({
+	inline_query_placeholder: "Durchsuche deine Veranstaltungsänderungen…",
+	supports_inline_queries: true,
+});
+await baseBot.api.setMyShortDescription(
+	"Lasse dir einen auf dich abgestimmten HAW Vorlesungs-Kalender erstellen! Bot von @EdJoPaTo",
+);
+await baseBot.api
+	.setMyDescription(`Mit diesem Bot kannst du dir deinen eigenen, auf dich abgestimmten Kalender von HAW Vorlesungen erstellen.
+
+Erstellt von @EdJoPaTo`);
+
 const COMMANDS = {
 	mensa: "zeige das heutige Mensaessen deiner Mensa",
 	events: "verwalte deine aktuellen Veranstaltungen",
